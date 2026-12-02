@@ -1,0 +1,10 @@
+{
+  "description": "Explore Hong Yue’s IT portfolio, featuring skills, projects, education, and experience to help employers and collaborators discover his work and get in touch.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
