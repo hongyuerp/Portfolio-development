@@ -33,10 +33,17 @@ const projectData = {
     eyebrow: 'Peer-to-peer learning',
     summary: 'Anyone can teach a skill or learn one from someone else.',
     teamBuilt:
-      'Our team built a place where anyone can teach a skill or learn one from someone else.',
-    contribution: 'I worked on messaging and session scheduling.',
+      'Our team built SkillSwap for people who want to teach a skill or learn one from someone else. For example, someone who wants to learn guitar can browse the Music category, check the skill level and availability, and see who is offering lessons. Each listing shows whether the person is offering a skill or looking to learn it.',
+    contribution:
+      'I worked on messaging and session scheduling. After finding a match, users can message each other about what they want to learn or teach. They can then arrange a time for their session. My part of the project focused on what happens after two people find each other.',
     stack: ['Node.js', 'MySQL', 'Messaging', 'Scheduling'],
     github: 'https://github.com/25039766-AmirBak/C237_CA2_Project',
+    liveProject: 'https://skillswap-2-0-do1w.onrender.com/skills',
+    screenshot: '/projects/skillswap-browse-skills.png',
+    screenshotAlt:
+      'SkillSwap Browse Skills page with category and level filters and skill listing cards',
+    screenshotCaption:
+      'Learners can filter listings by category and level, then use ‘Find Matches’ to connect with someone who offers the skill they want to learn.',
   },
   studysync: {
     number: '02',
@@ -45,11 +52,17 @@ const projectData = {
     summary:
       'One place to organise study sessions that were getting lost in group chats.',
     teamBuilt:
-      'Our team built one place to organise study sessions. Hosts post the date, time, module, topic and venue for others to view.',
+      'We built StudySync because the details of a study session can get buried in a group chat. A host can post the module, topic, date, time and venue together, so other students know what the session covers and where to meet. The dashboard also lets students see their upcoming sessions, groups and attendance in one place.',
     contribution:
-      'I improved features across the site and deployed it to Google Cloud Run.',
+      'I helped improve features across the site and deployed StudySync to Google Cloud Run. Deploying it meant our team could share a link and others could open the app in their browser. This project helped me understand the steps between running an app on my computer and making it available online.',
     stack: ['Node.js', 'Google Cloud Run', 'CI/CD', 'Docker'],
     github: 'https://github.com/hongyuerp/StudySync',
+    liveProject: 'https://studysync-734943092534.asia-southeast1.run.app',
+    screenshot: '/projects/studysync-dashboard.png',
+    screenshotAlt:
+      'StudySync dashboard with a dark blue sidebar, attendance summary, groups and upcoming sessions',
+    screenshotCaption:
+      'Students can check their attendance, see which groups they’ve joined and find their next study session.',
   },
 } as const
 
@@ -310,17 +323,39 @@ function About() {
 }
 
 const skillGroups = [
-  { number: '01', title: 'Programming & web', skills: ['Python', 'Node.js', 'HTML'] },
-  { number: '02', title: 'Databases & platforms', skills: ['MySQL', 'Supabase'] },
+  {
+    number: '01',
+    title: 'Programming & Web',
+    description:
+      'In Python, I learnt to use loops, lists and functions to solve problems. In one exercise, I wrote a function that added matching numbers from two lists and handled cases where one list was longer. I also learnt how HTML gives a web page its structure and how Node.js runs code on the server.',
+    skills: ['Python', 'Node.js', 'HTML'],
+  },
+  {
+    number: '02',
+    title: 'Databases & Platforms',
+    description:
+      'I learnt how to organise information into tables and use queries to retrieve the records I need. This helped me understand how an app can save information and show it again later.',
+    skills: ['MySQL', 'Supabase'],
+  },
   {
     number: '03',
     title: 'Cloud & DevOps',
+    description:
+      'I learnt how code moves from my computer to a live website. Git keeps track of changes, Docker packages an app, and GitHub Actions can automate build and deployment steps. I put this into practice by deploying StudySync to Google Cloud Run.',
     skills: ['Google Cloud Run', 'Git', 'GitHub Actions', 'CI/CD', 'Docker'],
   },
-  { number: '04', title: 'Quality', skills: ['Software testing'] },
+  {
+    number: '04',
+    title: 'Software Testing',
+    description:
+      'I learnt to test what happens when someone uses a feature. For example, I can try a normal entry, an empty field and an unexpected value, then compare what happens with what the feature is supposed to do.',
+    skills: ['Software testing'],
+  },
   {
     number: '05',
     title: 'Virtualisation',
+    description:
+      'I learnt how virtual machines let me run a separate operating system on the same computer. This gives me a place to practise configurations and see how they affect that system.',
     skills: ['VMware Workstation', 'VirtualBox'],
   },
 ]
@@ -345,15 +380,18 @@ function Skills() {
           <article className="skill-row" key={group.number}>
             <span className="skill-number">{group.number}</span>
             <h2>{group.title}</h2>
-            <div className="tags">
-              {group.skills.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
+            <div className="skill-details">
+              <p>{group.description}</p>
               {group.number === '03' && (
                 <PageLink to="studysync" className="skill-evidence-link">
                   See how I used Cloud Run in StudySync <Arrow />
                 </PageLink>
               )}
+              <div className="tags">
+                {group.skills.map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </div>
             </div>
           </article>
         ))}
@@ -413,18 +451,17 @@ function ProjectDetail({ project }: { project: keyof typeof projectData }) {
         <p className="detail-summary">{item.summary}</p>
       </section>
 
-      <section className={`detail-showcase ${project}`}>
-        <span className="showcase-word">
-          {project === 'skillswap' ? 'SHARE' : 'PLAN'}
-        </span>
-        <div className="floating-ui ui-one">
-          {project === 'skillswap' ? 'Teach what you know' : 'Study session'}
-        </div>
-        <div className="floating-ui ui-two">
-          <span className="status-dot" />
-          {project === 'skillswap' ? 'Session confirmed' : 'Cloud deployed'}
-        </div>
-      </section>
+      <figure className="project-screenshot">
+        <a
+          href={item.screenshot}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`View the ${item.title} screenshot at full size`}
+        >
+          <img src={item.screenshot} alt={item.screenshotAlt} />
+        </a>
+        <figcaption>{item.screenshotCaption}</figcaption>
+      </figure>
 
       <section className="detail-content">
         <div className="detail-section">
@@ -441,14 +478,24 @@ function ProjectDetail({ project }: { project: keyof typeof projectData }) {
               <span key={tag}>{tag}</span>
             ))}
           </div>
-          <a
-            className="button primary-button"
-            href={item.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View on GitHub <Arrow diagonal />
-          </a>
+          <div className="project-actions">
+            <a
+              className="button primary-button"
+              href={item.liveProject}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open live project <Arrow diagonal />
+            </a>
+            <a
+              className="button outline-button"
+              href={item.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on GitHub <Arrow diagonal />
+            </a>
+          </div>
         </div>
       </section>
     </PageShell>
@@ -465,6 +512,14 @@ function Journey() {
           <br />
           <em>Experience.</em>
         </h1>
+        <a
+          className="button primary-button resume-button"
+          href="https://drive.google.com/file/d/10Beu6FDaGZo-aztRhN8U7MDxr7C6jbb_/view?usp=sharing"
+          target="_blank"
+          rel="noreferrer"
+        >
+          View my résumé <Arrow diagonal />
+        </a>
       </section>
 
       <section className="timeline">
@@ -492,14 +547,6 @@ function Journey() {
               I helped employees troubleshoot IT issues on-site and assisted
               with onboarding and offboarding.
             </p>
-            <a
-              className="button primary-button resume-button"
-              href="https://drive.google.com/file/d/10Beu6FDaGZo-aztRhN8U7MDxr7C6jbb_/view?usp=sharing"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View my résumé <Arrow diagonal />
-            </a>
           </div>
         </article>
         <article className="timeline-item">
